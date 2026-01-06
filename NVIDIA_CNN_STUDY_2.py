@@ -1,0 +1,23 @@
+import tensorflow as tf
+mnist=tf.keras.datasets.cifar10
+(X,YT),(x,yt)=mnist.load_data()
+X,x=X/255,x/255
+model=tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(32,32,3)),
+    tf.keras.layers.Conv2D(24,(5,5),(2,2),padding='same',activation='relu'),
+    tf.keras.layers.Conv2D(36,(5,5),(2,2),padding='same',activation='relu'),
+    tf.keras.layers.Conv2D(48,(5,5),(2,2),padding='same',activation='relu'),
+    tf.keras.layers.Conv2D(64,(3,3),(1,1),padding='same',activation='relu'),
+    tf.keras.layers.Conv2D(64,(3,3),(1,1),padding='same',activation='relu'),
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(100,activation='relu'),
+    tf.keras.layers.Dense(50,activation='relu'),
+    tf.keras.layers.Dense(10,activation='softmax')
+])
+model.summary()
+model.compile(optimizer='adam',
+                loss='sparse_categorical_crossentropy',
+                metrics=['accuracy']
+                )
+model.fit(X,YT,epochs=5)
+model.evaluate(x,yt)
